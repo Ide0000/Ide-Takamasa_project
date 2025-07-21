@@ -17,7 +17,11 @@ if (user == null) {
 <body>
 	<h1>ログイン中のユーザー：${user.name} さん（ID: ${user.id}）</h1>
 	<h2>メニュー</h2>
-	<h4>・商品一覧</h4>
+	<p>
+		<a href="product-list.jsp">商品一覧表示</a>
+	</p>
+
+
 	<form action="LogoutServlet" method="get">
 		<input type="submit" value="ログアウト">
 	</form>

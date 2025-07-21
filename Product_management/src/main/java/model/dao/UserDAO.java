@@ -21,7 +21,7 @@ public class UserDAO {
 			ResultSet rs = pstmt.executeQuery();
 			// ユーザーが見つかった場合
 			if (rs.next()) {
-				user =new UserBean();
+				user = new UserBean();
 				user.setId(rs.getInt("id"));
 				user.setName(rs.getString("name"));
 				user.setPassword(rs.getString("password"));

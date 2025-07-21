@@ -1,0 +1,45 @@
+<%@ page contentType="text/html; charset=UTF-8"%>
+<%@ page import="java.util.List"%>
+<%@ page import="model.entity.ProductBean"%>
+
+<%
+List<ProductBean> productList = (List<ProductBean>) request.getAttribute("productList");
+%>
+
+<html>
+<head>
+<title>カテゴリ別商品一覧</title>
+</head>
+<body>
+	<h2>カテゴリ別商品一覧</h2>
+
+	<table border="1">
+		<tr>
+			<th>ID</th>
+			<th>商品名</th>
+			<th>価格</th>
+			<th>在庫数</th>
+			<th>カテゴリ</th>
+		</tr>
+
+		<%
+		for (ProductBean product : productList) {
+		%>
+		<tr>
+			<td><%=product.getId()%></td>
+			<td><%=product.getName()%></td>
+			<td><%=product.getPrice()%></td>
+			<td><%=product.getStock()%></td>
+			<td><%=product.getCategory().getCategory_Name()%></td>
+		</tr>
+		<%
+		}
+		%>
+	</table>
+
+	<br>
+	<p>
+		<a href="product-list.jsp">商品表示メニューに戻る</a>
+	</p>
+</body>
+</html>
