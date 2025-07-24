@@ -91,5 +91,51 @@ public class ProductDAO {
 			// SQLを実行（データベースに登録）
 			pstmt.executeUpdate();
 		}
+
+	}
+
+	//商品を削除するメソッド
+	public boolean delete(int id) throws SQLException, ClassNotFoundException {
+		// 削除用のSQL
+		String sql = "DELETE FROM products WHERE id = ?";
+
+		try (Connection con = ConnectionManager.getConnection();
+				PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+			pstmt.setInt(1, id);
+			//SQLを実行し、削除した件数を取得
+			int result = pstmt.executeUpdate();
+			// 1件削除された場合は true を返す（削除成功）、それ以外は false（削除失敗）
+			return result == 1;
+		}
+	}
+
+	//商品削除の確認をするメソッド
+	public ProductBean deleteConfilm(int id) throws SQLException, ClassNotFoundException {
+		// 商品IDに基づいて商品情報を取得するSQL
+		String sql = "SELECT id, name, price, stock FROM products WHERE id = ?";
+
+		try (Connection con = ConnectionManager.getConnection();
+				PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+			pstmt.setInt(1, id);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				// レコードが存在する場合（商品が見つかった場合）
+				if (rs.next()) {
+					ProductBean product = new ProductBean();
+					product.setId(rs.getInt("id")); // 商品ID
+					product.setName(rs.getString("name")); // 商品名
+					product.setPrice(rs.getInt("price")); // 価格
+					product.setStock(rs.getInt("stock")); // 在庫数
+					product.setCategory(null); // カテゴリ不要なので nullをセット
+
+					return product;
+				}
+
+			}
+		}
+		// レコードが存在しない場合（該当商品がない場合）は null を返す
+		return null;
 	}
 }
