@@ -25,7 +25,7 @@ public class ProductDeleteServlet extends HttpServlet {
 
 		try {
 			ProductDAO dao = new ProductDAO();
-			ProductBean product = dao.deleteConfilm(id);
+			ProductBean product = dao.productConfilm(id);
 
 			if (product != null) {
 				// 商品が存在する場合、JSPに商品情報を渡す

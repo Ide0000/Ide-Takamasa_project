@@ -13,7 +13,7 @@ List<ProductBean> productList = (List<ProductBean>) request.getAttribute("produc
 </head>
 <body>
 	<h2>商品一覧</h2>
-		<p style="color: red">${error}</p>
+	<p style="color: red">${error}</p>
 	<table border="1">
 		<tr>
 			<th>ID</th>
@@ -22,6 +22,7 @@ List<ProductBean> productList = (List<ProductBean>) request.getAttribute("produc
 			<th>在庫数</th>
 			<th>カテゴリ名</th>
 			<th>削除ボタン</th>
+			<th>編集ボタン</th>
 		</tr>
 
 		<%
@@ -33,14 +34,18 @@ List<ProductBean> productList = (List<ProductBean>) request.getAttribute("produc
 			<td><%=product.getPrice()%></td>
 			<td><%=product.getStock()%></td>
 			<td><%=product.getCategory().getCategory_Name()%></td>
-			<%--追加ソース --%>
 			<td>
 				<form action="ProductDeleteServlet" method="get">
 					<input type="hidden" name="id" value="<%=product.getId()%>">
 					<input type="submit" value="削除">
 				</form>
 			</td>
-			<%--追加ソース --%>
+			<td>
+				<form action="ProductUpdateServlet" method="get">
+					<input type="hidden" name="id" value="<%=product.getId()%>">
+					<input type="submit" value="編集">
+				</form>
+			</td>
 		</tr>
 		<%
 		}

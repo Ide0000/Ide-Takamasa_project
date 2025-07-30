@@ -110,8 +110,8 @@ public class ProductDAO {
 		}
 	}
 
-	//商品削除の確認をするメソッド
-	public ProductBean deleteConfilm(int id) throws SQLException, ClassNotFoundException {
+	//商品削除や商品編集の確認をするメソッド
+	public ProductBean productConfilm(int id) throws SQLException, ClassNotFoundException {
 		// 商品IDに基づいて商品情報を取得するSQL
 		String sql = "SELECT id, name, price, stock FROM products WHERE id = ?";
 
@@ -138,4 +138,22 @@ public class ProductDAO {
 		// レコードが存在しない場合（該当商品がない場合）は null を返す
 		return null;
 	}
+
+	//商品を編集するメソッド
+	public void update(ProductBean product) throws SQLException, ClassNotFoundException {
+		//商品編集用のSQL
+		String sql = "UPDATE products SET name=?, price=?, stock=?, category_id=? WHERE id=?";
+
+		try (Connection con = ConnectionManager.getConnection();
+				PreparedStatement pstmt = con.prepareStatement(sql)) {
+			pstmt.setString(1, product.getName());
+			pstmt.setInt(2, product.getPrice());
+			pstmt.setInt(3, product.getStock());
+			pstmt.setInt(4, product.getCategory().getCategory_Id());
+			pstmt.setInt(5, product.getId());
+			// SQLを実行（データベースに登録）
+			pstmt.executeUpdate();
+		}
+	}
+
 }
